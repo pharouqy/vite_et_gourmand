@@ -60,6 +60,17 @@
                             <a class="nav-link" href="/employe/avis">Avis</a>
                         </li>
                     <?php endif; ?>
+                    <?php if (est_connecte() && role_actuel() === ROLE_ADMIN): ?>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/statistiques">Statistiques</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/chiffre-affaires">Chiffre d'affaires</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/employes">Employés</a>
+                        </li>
+                    <?php endif; ?>
                 </ul>
 
                 <!-- Zone utilisateur à droite -->

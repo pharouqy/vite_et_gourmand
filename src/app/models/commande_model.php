@@ -45,23 +45,9 @@ function commande_creer(array $donnees): string
     // Insérer le premier statut dans l'historique
     historique_statut_ajouter($numero, STATUT_EN_ATTENTE);
 
+    // Les statistiques du tableau de bord comptent cette nouvelle commande
+    stats_mongo_maj();
     return $numero;
-}
-
-/**
- * Ajoute une entrée dans l'historique des statuts.
- */
-function historique_statut_ajouter(
-    string $numero_commande,
-    string $statut,
-    ?string $commentaire = null
-): void {
-    $pdo = getPDO();
-    $pdo->prepare("
-        INSERT INTO historique_statut_commande
-            (numero_commande, statut, commentaire)
-        VALUES (?, ?, ?)
-    ")->execute([$numero_commande, $statut, $commentaire]);
 }
 
 /**
@@ -175,6 +161,7 @@ function commande_changer_statut(
     ")->execute([$statut, $numero]);
 
     historique_statut_ajouter($numero, $statut, $commentaire);
+    stats_mongo_maj();
 }
 
 /**
@@ -315,6 +302,9 @@ function commande_annuler_employe(
         $pdo->rollBack();
         throw $e;
     }
+
+    // Après la transaction : l'annulation est enregistrée pour de bon
+    stats_mongo_maj();
 }
 
 /**
@@ -335,4 +325,70 @@ function commande_marquer_restitution(string $numero): void
     getPDO()->prepare("
         UPDATE commande SET restitution_materiel = 1 WHERE numero_commande = ?
     ")->execute([$numero]);
+}
+
+/**
+ * Chiffre d'affaires par menu, commandes annulées exclues.
+ *
+ * Filtres facultatifs (tous combinables) :
+ *   'menu_id' => int       un seul menu
+ *   'debut'   => 'Y-m-d'   date de prestation minimale (incluse)
+ *   'fin'     => 'Y-m-d'   date de prestation maximale (incluse)
+ *
+ * CA d'une commande = prix du menu + frais de livraison.
+ * Tous les menus apparaissent (avec 0 s'ils n'ont aucune commande sur la période).
+ */
+function chiffre_affaires_par_menu(array $filtres = []): array
+{
+    // Conditions sur les COMMANDES : placées dans le LEFT JOIN pour que les menus
+    // sans commande restent dans le résultat (avec 0) au lieu de disparaître
+    $conditions = ['c.statut <> :annulee'];
+    $params = [':annulee' => STATUT_ANNULEE];
+
+    if (!empty($filtres['debut'])) {
+        $conditions[] = 'c.date_prestation >= :debut';
+        $params[':debut'] = $filtres['debut'];
+    }
+    if (!empty($filtres['fin'])) {
+        $conditions[] = 'c.date_prestation <= :fin';
+        $params[':fin'] = $filtres['fin'];
+    }
+
+    // Condition sur le MENU : placée dans le WHERE
+    $where = ['1=1'];
+
+    if (!empty($filtres['menu_id'])) {
+        $where[] = 'm.menu_id = :menu_id';
+        $params[':menu_id'] = (int) $filtres['menu_id'];
+    }
+
+    $sql = "
+        SELECT
+            m.menu_id,
+            m.titre,
+            COUNT(c.numero_commande)                          AS nb_commandes,
+            COALESCE(SUM(c.prix_menu + c.prix_livraison), 0)  AS ca
+        FROM menu m
+        LEFT JOIN commande c
+               ON c.menu_id = m.menu_id
+              AND " . implode(' AND ', $conditions) . "
+        WHERE " . implode(' AND ', $where) . "
+        GROUP BY m.menu_id, m.titre
+        ORDER BY ca DESC, m.titre
+    ";
+
+    $stmt = getPDO()->prepare($sql);
+    $stmt->execute($params);
+
+    $lignes = [];
+    foreach ($stmt->fetchAll() as $l) {
+        $lignes[] = [
+            'menu_id' => (int) $l['menu_id'],
+            'titre' => (string) $l['titre'],
+            'nb_commandes' => (int) $l['nb_commandes'],
+            'ca' => round((float) $l['ca'], 2),
+        ];
+    }
+
+    return $lignes;
 }

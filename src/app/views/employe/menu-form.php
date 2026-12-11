@@ -45,9 +45,9 @@ require dirname(__DIR__) . '/partials/header.php';
                         <div class="row g-3">
                             <div class="col-sm-4">
                                 <div class="form-group">
-                                    <label for="prix_par_personne">Prix / pers. (DA) *</label>
+                                    <label for="prix_par_personne">Prix / pers. (€) *</label>
                                     <input type="number" id="prix_par_personne" name="prix_par_personne"
-                                        value="<?= e((string) ($val['prix_par_personne'] ?? '')) ?>" min="0" step="50"
+                                        value="<?= e((string) ($val['prix_par_personne'] ?? '')) ?>" min="0" step="0.5"
                                         required>
                                 </div>
                             </div>

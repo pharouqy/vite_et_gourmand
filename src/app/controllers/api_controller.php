@@ -10,10 +10,10 @@ declare(strict_types=1);
 function api_menus_liste(): void
 {
     $filtres = [
-        'prix_max'     => get_param('prix_max'),
-        'prix_min'     => get_param('prix_min'),
-        'theme_id'     => get_param('theme_id'),
-        'regime_id'    => get_param('regime_id'),
+        'prix_max' => get_param('prix_max'),
+        'prix_min' => get_param('prix_min'),
+        'theme_id' => get_param('theme_id'),
+        'regime_id' => get_param('regime_id'),
         'nb_personnes' => get_param('nb_personnes'),
     ];
 
@@ -21,8 +21,8 @@ function api_menus_liste(): void
 
     json_response([
         'success' => true,
-        'count'   => count($menus),
-        'menus'   => $menus,
+        'count' => count($menus),
+        'menus' => $menus,
     ]);
 }
 
@@ -47,9 +47,37 @@ function api_menu_detail(): void
     json_response(['success' => true, 'menu' => $menu]);
 }
 
-// Squelette Sprint 4
+/**
+ * GET /api/admin/stats-menus
+ * Statistiques par menu, lues dans MongoDB (jamais dans MySQL).
+ * Réservé à l'administrateur.
+ */
 function api_admin_stats(): void
 {
-    require_role(ROLE_ADMIN);
-    json_response(['success' => true, 'stats' => []]);
+    // Données internes : jamais mises en cache par le navigateur
+    header('Cache-Control: no-store');
+
+    if (!est_connecte()) {
+        json_response(['success' => false, 'message' => 'Authentification requise.'], 401);
+    }
+
+    if (role_actuel() !== ROLE_ADMIN) {
+        json_response(['success' => false, 'message' => 'Accès réservé à l\'administrateur.'], 403);
+    }
+
+    try {
+        $menus = stats_mongo_menus();
+    } catch (Throwable $e) {
+        error_log('[API stats] MongoDB indisponible : ' . $e->getMessage());
+        json_response(
+            ['success' => false, 'message' => 'Statistiques momentanément indisponibles.'],
+            503
+        );
+    }
+
+    json_response([
+        'success' => true,
+        'source' => 'mongodb',
+        'menus' => $menus,
+    ]);
 }

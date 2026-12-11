@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vite &amp; Gourmand · Architecture logicielle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f8f6fa;
+      --color-ink:     #1a1a2e;
+      --color-muted:   #6b6b8a;
+      --color-accent:  #4f345a;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1360px; width: 100%; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture logicielle · Vite &amp; Gourmand</p>
+    <h1>Application MVC native PHP, double base de données</h1>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-vite-et-gourmand-title architecture-vite-et-gourmand-desc">
+      <title id="architecture-vite-et-gourmand-title">Architecture logicielle de Vite &amp; Gourmand</title>
+      <desc id="architecture-vite-et-gourmand-desc">Diagramme d'architecture : le navigateur passe par le noyau applicatif PHP et les contrôleurs, qui utilisent les modèles pour lire MySQL et MongoDB, rendent les vues PHP et envoient les emails via PHPMailer.</desc>
+
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6b6b8a"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f345a"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a6b57"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f8f6fa"/>
+
+      <!-- Zones -->
+      <rect x="208" y="136" width="656" height="336" rx="8" fill="rgba(26,26,46,0.02)" stroke="rgba(26,26,46,0.10)" stroke-width="0.8"/>
+      <rect x="216" y="140" width="88" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="260" y="149" fill="#6f6a86" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">APPLICATION PHP</text>
+
+      <rect x="352" y="488" width="576" height="128" rx="8" fill="rgba(26,26,46,0.02)" stroke="rgba(26,26,46,0.10)" stroke-width="0.8"/>
+      <rect x="360" y="492" width="56" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="388" y="501" fill="#6f6a86" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">DONNÉES</text>
+
+      <!-- Arrows (behind nodes) -->
+      <!-- Navigateur -> Noyau -->
+      <line x1="640" y1="112" x2="640" y2="168" stroke="#4f345a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- Noyau -> Contrôleurs -->
+      <line x1="640" y1="232" x2="640" y2="272" stroke="#4f345a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- Contrôleurs -> Modèles -->
+      <line x1="640" y1="344" x2="640" y2="392" stroke="#4f345a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- Contrôleurs -> Vues -->
+      <path d="M 432,292 H 328 Q 320,292 320,300 V 392" fill="none" stroke="#6b6b8a" stroke-width="1.1" marker-end="url(#arrow)"/>
+      <!-- Vues -> Navigateur (retour) -->
+      <path d="M 232,424 H 184 Q 176,424 176,416 V 88 Q 176,80 184,80 H 544" fill="none" stroke="#6b6b8a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <!-- Contrôleurs -> PHPMailer -->
+      <path d="M 848,308 H 956 Q 964,308 964,316 V 392" fill="none" stroke="#4a6b57" stroke-width="1.1" marker-end="url(#arrow-link)"/>
+      <!-- Modèles -> MySQL -->
+      <path d="M 560,456 V 500 Q 560,508 552,508 H 496 Q 488,508 488,516 V 520" fill="none" stroke="#4f345a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- Modèles -> MongoDB -->
+      <path d="M 720,456 V 500 Q 720,508 728,508 H 784 Q 792,508 792,516 V 520" fill="none" stroke="#6b6b8a" stroke-width="1.1" marker-end="url(#arrow)"/>
+      <!-- MySQL -> MongoDB (sync CLI) -->
+      <line x1="600" y1="552" x2="680" y2="552" stroke="#6b6b8a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+      <!-- Arrow labels -->
+      <rect x="648" y="132" width="28" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="662" y="141" fill="#4f345a" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HTTP</text>
+
+      <rect x="648" y="244" width="36" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="666" y="253" fill="#4f345a" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">ROUTE</text>
+
+      <rect x="648" y="356" width="72" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="684" y="365" fill="#4f345a" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">APPELS MÉTIER</text>
+
+      <rect x="328" y="348" width="36" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="346" y="357" fill="#6b6b8a" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">RENDU</text>
+
+      <rect x="104" y="244" width="64" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="136" y="253" fill="#6b6b8a" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HTML / JSON</text>
+
+      <rect x="884" y="288" width="28" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="898" y="297" fill="#4a6b57" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">MAIL</text>
+
+      <rect x="568" y="470" width="24" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="580" y="479" fill="#4f345a" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">PDO</text>
+
+      <rect x="728" y="470" width="44" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="750" y="479" fill="#6b6b8a" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">DRIVER</text>
+
+      <rect x="608" y="534" width="48" height="12" rx="2" fill="#f8f6fa"/>
+      <text x="632" y="543" fill="#6b6b8a" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SYNC CLI</text>
+
+      <!-- Node: Navigateur -->
+      <rect x="544" y="48" width="192" height="64" rx="6" fill="#f8f6fa"/>
+      <rect x="544" y="48" width="192" height="64" rx="6" fill="rgba(107,107,138,0.10)" stroke="#6f6a86" stroke-width="1"/>
+      <rect x="552" y="56" width="28" height="12" rx="2" fill="transparent" stroke="rgba(111,106,134,0.45)" stroke-width="0.8"/>
+      <text x="566" y="65" fill="#6f6a86" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">WEB</text>
+      <text x="640" y="84" fill="#1a1a2e" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Navigateur</text>
+      <text x="640" y="100" fill="#6b6b8a" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Bootstrap 5 · Fetch API</text>
+
+      <!-- Node: Noyau applicatif -->
+      <rect x="496" y="168" width="288" height="64" rx="6" fill="#f8f6fa"/>
+      <rect x="496" y="168" width="288" height="64" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1"/>
+      <rect x="504" y="176" width="32" height="12" rx="2" fill="transparent" stroke="rgba(26,26,46,0.35)" stroke-width="0.8"/>
+      <text x="520" y="185" fill="#6b6b8a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+      <text x="640" y="204" fill="#1a1a2e" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Noyau applicatif</text>
+      <text x="640" y="220" fill="#6b6b8a" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">index.php · routeur · session/CSRF</text>
+
+      <!-- Node: Contrôleurs (focal) -->
+      <rect x="432" y="272" width="416" height="72" rx="6" fill="#f8f6fa"/>
+      <rect x="432" y="272" width="416" height="72" rx="6" fill="rgba(79,52,90,0.08)" stroke="#4f345a" stroke-width="1"/>
+      <rect x="440" y="280" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,52,90,0.50)" stroke-width="0.8"/>
+      <text x="454" y="289" fill="#4f345a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MVC</text>
+      <text x="640" y="312" fill="#1a1a2e" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleurs</text>
+      <text x="640" y="328" fill="#6b6b8a" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">9 contrôleurs métier · routes API</text>
+
+      <!-- Node: Vues PHP -->
+      <rect x="232" y="392" width="176" height="64" rx="6" fill="#f8f6fa"/>
+      <rect x="232" y="392" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1"/>
+      <rect x="240" y="400" width="32" height="12" rx="2" fill="transparent" stroke="rgba(26,26,46,0.35)" stroke-width="0.8"/>
+      <text x="256" y="409" fill="#6b6b8a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VIEW</text>
+      <text x="320" y="428" fill="#1a1a2e" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Vues PHP</text>
+      <text x="320" y="444" fill="#6b6b8a" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">templates par rôle</text>
+
+      <!-- Node: Modèles -->
+      <rect x="520" y="392" width="240" height="64" rx="6" fill="#f8f6fa"/>
+      <rect x="520" y="392" width="240" height="64" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1"/>
+      <rect x="528" y="400" width="32" height="12" rx="2" fill="transparent" stroke="rgba(26,26,46,0.35)" stroke-width="0.8"/>
+      <text x="544" y="409" fill="#6b6b8a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+      <text x="640" y="428" fill="#1a1a2e" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Modèles</text>
+      <text x="640" y="444" fill="#6b6b8a" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">PDO · driver MongoDB</text>
+
+      <!-- Node: PHPMailer -->
+      <rect x="880" y="392" width="168" height="64" rx="6" fill="#f8f6fa"/>
+      <rect x="880" y="392" width="168" height="64" rx="6" fill="rgba(26,26,46,0.03)" stroke="rgba(26,26,46,0.30)" stroke-width="1"/>
+      <rect x="888" y="400" width="32" height="12" rx="2" fill="transparent" stroke="rgba(26,26,46,0.22)" stroke-width="0.8"/>
+      <text x="904" y="409" fill="#5f5f7d" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MAIL</text>
+      <text x="964" y="428" fill="#1a1a2e" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">PHPMailer</text>
+      <text x="964" y="444" fill="#6b6b8a" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">SMTP transactionnel</text>
+
+      <!-- Node: MySQL -->
+      <rect x="376" y="520" width="224" height="64" rx="6" fill="#f8f6fa"/>
+      <rect x="376" y="520" width="224" height="64" rx="6" fill="rgba(26,26,46,0.05)" stroke="#6b6b8a" stroke-width="1"/>
+      <rect x="384" y="528" width="28" height="12" rx="2" fill="transparent" stroke="rgba(107,107,138,0.50)" stroke-width="0.8"/>
+      <text x="398" y="537" fill="#6b6b8a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SQL</text>
+      <text x="488" y="556" fill="#1a1a2e" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">MySQL 8.4</text>
+      <text x="488" y="572" fill="#6b6b8a" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">données relationnelles</text>
+
+      <!-- Node: MongoDB -->
+      <rect x="680" y="520" width="224" height="64" rx="6" fill="#f8f6fa"/>
+      <rect x="680" y="520" width="224" height="64" rx="6" fill="rgba(26,26,46,0.05)" stroke="#6b6b8a" stroke-width="1"/>
+      <rect x="688" y="528" width="40" height="12" rx="2" fill="transparent" stroke="rgba(107,107,138,0.50)" stroke-width="0.8"/>
+      <text x="708" y="537" fill="#6b6b8a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">NOSQL</text>
+      <text x="792" y="556" fill="#1a1a2e" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">MongoDB 8</text>
+      <text x="792" y="572" fill="#6b6b8a" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">stats_menus · analytique</text>
+
+      <!-- Legend -->
+      <line x1="40" y1="648" x2="1240" y2="648" stroke="rgba(26,26,46,0.10)" stroke-width="0.8"/>
+      <text x="40" y="664" fill="#6b6b8a" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+
+      <rect x="120" y="656" width="14" height="10" rx="2" fill="rgba(79,52,90,0.08)" stroke="#4f345a" stroke-width="1"/>
+      <text x="140" y="664" fill="#6b6b8a" font-size="8.5" font-family="'Geist', sans-serif">Focal</text>
+
+      <rect x="210" y="656" width="14" height="10" rx="2" fill="#ffffff" stroke="#1a1a2e" stroke-width="1"/>
+      <text x="230" y="664" fill="#6b6b8a" font-size="8.5" font-family="'Geist', sans-serif">Backend</text>
+
+      <rect x="310" y="656" width="14" height="10" rx="2" fill="rgba(26,26,46,0.05)" stroke="#6b6b8a" stroke-width="1"/>
+      <text x="330" y="664" fill="#6b6b8a" font-size="8.5" font-family="'Geist', sans-serif">Store</text>
+
+      <rect x="400" y="656" width="14" height="10" rx="2" fill="rgba(26,26,46,0.03)" stroke="rgba(26,26,46,0.30)" stroke-width="1"/>
+      <text x="420" y="664" fill="#6b6b8a" font-size="8.5" font-family="'Geist', sans-serif">Externe</text>
+
+      <line x1="510" y1="661" x2="538" y2="661" stroke="#4f345a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <text x="546" y="664" fill="#6b6b8a" font-size="8.5" font-family="'Geist', sans-serif">Flux principal</text>
+
+      <line x1="660" y1="661" x2="688" y2="661" stroke="#6b6b8a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <text x="696" y="664" fill="#6b6b8a" font-size="8.5" font-family="'Geist', sans-serif">Retour / async</text>
+
+      <line x1="820" y1="661" x2="848" y2="661" stroke="#4a6b57" stroke-width="1.1" marker-end="url(#arrow-link)"/>
+      <text x="856" y="664" fill="#6b6b8a" font-size="8.5" font-family="'Geist', sans-serif">Appel externe</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

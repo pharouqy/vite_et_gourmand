@@ -151,7 +151,12 @@ function menu_creer(array $d): int
         ':theme' => $d['theme_id'],
     ]);
 
-    return (int) $pdo->lastInsertId();
+    $menu_id = (int) $pdo->lastInsertId();
+
+    // Le nouveau menu apparaît dans le tableau de bord (avec 0 commande)
+    stats_mongo_maj();
+
+    return $menu_id;
 }
 
 /**
@@ -179,6 +184,8 @@ function menu_modifier(int $menu_id, array $d): void
                 ':theme' => $d['theme_id'],
                 ':id' => $menu_id,
             ]);
+    // Le titre a pu changer
+    stats_mongo_maj();
 }
 
 /**
@@ -199,7 +206,7 @@ function menu_supprimer(int $menu_id): bool
         $stmt->execute([$menu_id]);
 
         $pdo->commit();
-        return $stmt->rowCount() === 1;
+        $supprime = $stmt->rowCount() === 1;
 
     } catch (PDOException $e) {
         $pdo->rollBack();
@@ -210,6 +217,13 @@ function menu_supprimer(int $menu_id): bool
         }
         throw $e;
     }
+
+    // Le menu supprimé disparaît du tableau de bord
+    if ($supprime) {
+        stats_mongo_maj();
+    }
+
+    return $supprime;
 }
 
 /**

@@ -58,7 +58,7 @@ require dirname(__DIR__) . '/partials/header.php';
                             <td><?= e($m['regime'] ?? '—') ?></td>
                             <td><?= e($m['theme'] ?? '—') ?></td>
                             <td>
-                                <div class="d-flex gap-2 flex-wrap">
+                                <div class="d-flex gap-2 flex">
                                     <a href="/menus/detail?id=<?= (int) $m['menu_id'] ?>" target="_blank" rel="noopener"
                                         class="btn btn-ghost btn-sm">
                                         👁 Voir

@@ -15,7 +15,8 @@ function getMongoClient(): MongoDB\Client
         throw new RuntimeException('Variable MONGO_URI non définie.');
     }
 
-    return new MongoDB\Client($uri);
+    // Abandonne après 3 s si MongoDB ne répond pas (30 s par défaut)
+    return new MongoDB\Client($uri, ['serverSelectionTimeoutMS' => 3000]);
 }
 
 function getMongoDB(): MongoDB\Database

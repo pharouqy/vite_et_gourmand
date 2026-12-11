@@ -99,3 +99,103 @@ function utilisateur_modifier_profil(int $id, array $d): void
                 $id,
             ]);
 }
+
+/**
+ * Comptes employés (rôle 2), les comptes actifs d'abord.
+ */
+function employes_liste(): array
+{
+    $stmt = getPDO()->prepare("
+        SELECT utilisateur_id, nom, prenom, email, telephone, actif
+        FROM utilisateur
+        WHERE role_id = ?
+        ORDER BY actif DESC, nom, prenom
+    ");
+    $stmt->execute([ROLE_EMPLOYE]);
+
+    return $stmt->fetchAll();
+}
+
+/**
+ * Un employé par son identifiant, ou null.
+ * Filtre sur le rôle : cette fonction ne retourne jamais un client ni un admin.
+ */
+function employe_par_id(int $utilisateur_id): ?array
+{
+    $stmt = getPDO()->prepare("
+        SELECT * FROM utilisateur
+        WHERE utilisateur_id = ? AND role_id = ?
+    ");
+    $stmt->execute([$utilisateur_id, ROLE_EMPLOYE]);
+    $employe = $stmt->fetch();
+
+    return $employe ?: null;
+}
+
+/**
+ * Crée un compte employé. Retourne son identifiant.
+ * $d : nom, prenom, email, telephone.
+ *
+ * Le mot de passe est un secret aléatoire que personne ne connaît :
+ * le compte est inutilisable tant que l'employé n'a pas défini le sien
+ * via le lien d'invitation.
+ */
+function employe_creer(array $d): int
+{
+    $pdo = getPDO();
+
+    $inutilisable = password_hash(bin2hex(random_bytes(32)), PASSWORD_BCRYPT);
+
+    $pdo->prepare("
+        INSERT INTO utilisateur
+            (nom, prenom, email, password, telephone,
+             adresse_postale, ville, pays, role_id, actif)
+        VALUES
+            (:nom, :prenom, :email, :password, :telephone,
+             :adresse, :ville, :pays, :role, 1)
+    ")->execute([
+                ':nom' => $d['nom'],
+                ':prenom' => $d['prenom'],
+                ':email' => $d['email'],
+                ':password' => $inutilisable,
+                ':telephone' => $d['telephone'],
+                // Adresse professionnelle : celle de l'entreprise
+                ':adresse' => 'Siège Vite & Gourmand',
+                ':ville' => 'Bordeaux',
+                ':pays' => 'France',
+                ':role' => ROLE_EMPLOYE,
+            ]);
+
+    return (int) $pdo->lastInsertId();
+}
+
+/**
+ * Active ou désactive un compte employé.
+ * Retourne true si l'état a changé, false sinon (compte déjà dans cet état,
+ * identifiant inexistant, ou compte qui n'est pas un employé).
+ */
+function employe_changer_actif(int $utilisateur_id, bool $actif): bool
+{
+    $stmt = getPDO()->prepare("
+        UPDATE utilisateur
+        SET actif = ?
+        WHERE utilisateur_id = ? AND role_id = ?
+    ");
+    $stmt->execute([$actif ? 1 : 0, $utilisateur_id, ROLE_EMPLOYE]);
+
+    return $stmt->rowCount() === 1;
+}
+
+/**
+ * Le compte est-il actif ? Un compte supprimé est considéré inactif.
+ * Servira à couper l'accès d'une session déjà ouverte (fichier 5).
+ */
+function utilisateur_est_actif(int $utilisateur_id): bool
+{
+    $stmt = getPDO()->prepare(
+        'SELECT actif FROM utilisateur WHERE utilisateur_id = ?'
+    );
+    $stmt->execute([$utilisateur_id]);
+
+    return (int) $stmt->fetchColumn() === 1;
+}

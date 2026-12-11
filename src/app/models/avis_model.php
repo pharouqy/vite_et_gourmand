@@ -102,5 +102,12 @@ function avis_changer_statut(int $avis_id, string $statut): bool
     ");
     $stmt->execute([$statut, $avis_id]);
 
-    return $stmt->rowCount() === 1;
+    $modifie = $stmt->rowCount() === 1;
+
+    // La note moyenne d'un menu dépend des avis publiés
+    if ($modifie) {
+        stats_mongo_maj();
+    }
+
+    return $modifie;
 }

@@ -94,6 +94,7 @@ function get_routes(): array
         'GET /admin/employes/creer' => 'admin_employe_creer_form',
         'POST /admin/employes/creer' => 'admin_employe_creer_traiter',
         'POST /admin/employes/desactiver' => 'admin_employe_desactiver',
+        'POST /admin/employes/reactiver' => 'admin_employe_reactiver',
         'GET /admin/statistiques' => 'admin_statistiques',
         'GET /admin/chiffre-affaires' => 'admin_ca',
 
@@ -111,6 +112,7 @@ function get_routes(): array
 function router_dispatch(): void
 {
     session_start_secure();
+    verifier_compte_actif();
 
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);

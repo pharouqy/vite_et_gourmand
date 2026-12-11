@@ -54,6 +54,8 @@ require_once dirname(__DIR__) . '/app/models/menu_model.php';
 require_once dirname(__DIR__) . '/app/models/plat_model.php';
 require_once dirname(__DIR__) . '/app/models/allergene_model.php';
 require_once dirname(__DIR__) . '/app/models/commande_model.php';
+require_once dirname(__DIR__) . '/app/models/historique_statut_model.php';
+require_once dirname(__DIR__) . '/app/models/stats_mongo_model.php';
 
 // ── Démarrage sécurisé de la session ────────────────────────────────
 require_once dirname(__DIR__) . '/app/core/router.php';
