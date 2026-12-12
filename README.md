@@ -482,10 +482,10 @@ Ces pistes d'amélioration dépassent le périmètre de l'ECF mais pourraient fa
 
 ## Auteur
 
-**Younsi Farouk** — Étudiant en Titre Professionnel Développeur Web et Web Mobile (Studi)
+**Vincent Benoit** — Étudiant en Titre Professionnel Développeur Web et Web Mobile (Studi)
 
-- GitHub : [@pharouqy](https://github.com/pharouqy)
-- LinkedIn : [faroukyounsi](https://linkedin.com/in/faroukyounsi)
+- GitHub : 
+- LinkedIn : 
 
 ---
 
