@@ -45,15 +45,23 @@ function utilisateur_creer(array $donnees): int
 }
 
 /**
- * Récupère un utilisateur par son email.
- * Retourne le tableau de données ou null si introuvable.
+ * Récupère un utilisateur par son email, ou null s'il n'existe pas.
+ * Par défaut, seuls les comptes actifs sont retournés. La connexion demande
+ * aussi les comptes désactivés ($actifs_seulement = false) pour pouvoir
+ * leur afficher un message explicite.
  */
-function utilisateur_par_email(string $email): ?array
+function utilisateur_par_email(string $email, bool $actifs_seulement = true): ?array
 {
-    $pdo = getPDO();
-    $stmt = $pdo->prepare('SELECT * FROM utilisateur WHERE email = ? AND actif = 1');
+    $sql = 'SELECT * FROM utilisateur WHERE email = ?';
+
+    if ($actifs_seulement) {
+        $sql .= ' AND actif = 1';
+    }
+
+    $stmt = getPDO()->prepare($sql);
     $stmt->execute([$email]);
     $result = $stmt->fetch();
+
     return $result ?: null;
 }
 

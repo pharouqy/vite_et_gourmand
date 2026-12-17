@@ -75,7 +75,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const select = document.getElementById("menu_id");
 
   if (!nbChamp || !select) return;
-
+  // Remplace l'ancien onchange="…" écrit dans la page (interdit par la CSP)
+  select.addEventListener("change", () => mettreAJourInfoMenu(select));
   nbChamp.addEventListener("input", () => {
     const option = select.options[select.selectedIndex];
     const min = parseInt(option.dataset.min || "0");

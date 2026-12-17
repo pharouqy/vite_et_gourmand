@@ -207,7 +207,7 @@ $avant_livraison = in_array(
                         </p>
 
                         <form action="/employe/commande/statut" method="POST"
-                              onsubmit="return confirm('Confirmer l\'annulation de cette commande ?')">
+                              data-confirm="Confirmer l'annulation de cette commande ?">
                             <input type="hidden" name="csrf_token"
                                    value="<?= e(csrf_generer()) ?>">
                             <input type="hidden" name="numero"

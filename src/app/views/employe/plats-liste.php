@@ -124,7 +124,7 @@ require dirname(__DIR__) . '/partials/header.php';
                                         Modifier</a>
 
                                     <form action="/employe/plats/supprimer" method="POST"
-                                        onsubmit="return confirm('Supprimer ce plat ? Cette action est définitive.')">
+                                        data-confirm="Supprimer ce plat ? Cette action est définitive.">
                                         <input type="hidden" name="csrf_token" value="<?= e(csrf_generer()) ?>">
                                         <input type="hidden" name="plat_id" value="<?= (int) $p['plat_id'] ?>">
                                         <button type="submit" class="btn btn-sm"

@@ -68,7 +68,7 @@ require dirname(__DIR__) . '/partials/header.php';
                                         ✏️ Modifier
                                     </a>
                                     <form action="/employe/menus/supprimer" method="POST"
-                                        onsubmit="return confirm('Supprimer ce menu ? Cette action est définitive.')">
+                                        data-confirm="Supprimer ce menu ? Cette action est définitive.">
                                         <input type="hidden" name="csrf_token" value="<?= e(csrf_generer()) ?>">
                                         <input type="hidden" name="menu_id" value="<?= (int) $m['menu_id'] ?>">
                                         <button type="submit" class="btn btn-sm"

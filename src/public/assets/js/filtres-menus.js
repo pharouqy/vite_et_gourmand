@@ -89,7 +89,6 @@ document.addEventListener("DOMContentLoaded", () => {
             </article>
         `;
   }
-
   // ── Message vide ─────────────────────────────────────────────────
   function afficherVide() {
     grille.innerHTML = `
@@ -97,14 +96,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 <p style="font-size: var(--font-size-xl);">🍽</p>
                 <p class="text-muted">
                     Aucun menu ne correspond à vos critères.<br>
-                    <button type="button"
-                            onclick="document.getElementById('btn-reset-filtres').click()"
+                    <button type="button" id="btn-voir-tout"
                             class="btn btn-outline mt-3">
                         Voir tous les menus
                     </button>
                 </p>
             </div>
         `;
+
+    // Le bouton vient d'être créé : on lui branche son action ici
+    document
+      .getElementById("btn-voir-tout")
+      .addEventListener("click", () => btnReset.click());
   }
 
   // ── Échappement XSS côté JS ──────────────────────────────────────

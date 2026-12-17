@@ -42,7 +42,7 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navMenu">
-                <ul class="navbar-nav me-auto">
+                <ul class="navbar-nav me-auto justify-content-center align-items-center">
                     <li class="nav-item">
                         <a class="nav-link" href="/menus">Nos menus</a>
                     </li>

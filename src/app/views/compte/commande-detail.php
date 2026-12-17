@@ -98,7 +98,7 @@ $peut_suivre = !in_array($statut, [STATUT_EN_ATTENTE, STATUT_ANNULEE]);
                                 ✏️ Modifier la date / heure
                             </a>
                             <form action="/compte/annuler" method="POST"
-                                onsubmit="return confirm('Confirmer l\'annulation ?')">
+                                data-confirm="Confirmer l'annulation de votre commande ?">
                                 <input type="hidden" name="csrf_token" value="<?= e(csrf_generer()) ?>">
                                 <input type="hidden" name="numero" value="<?= e($commande['numero_commande']) ?>">
                                 <button type="submit" class="btn btn-sm" style="background:var(--color-danger);

@@ -75,7 +75,7 @@ require dirname(__DIR__) . '/partials/header.php';
 
                                 <button type="submit" name="decision" value="refuser" class="btn flex-fill"
                                     style="background:var(--color-danger);color:#fff;"
-                                    onclick="return confirm('Refuser cet avis ? Il ne sera jamais affiché.')">
+                                    data-confirm="Refuser cet avis ? Il ne sera jamais affiché.">
                                     ❌ Refuser
                                 </button>
                             </form>

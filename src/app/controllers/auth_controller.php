@@ -22,16 +22,16 @@ function auth_inscription_traiter(): void
     csrf_verifier();
 
     // ── 2. Récupération des champs ───────────────────────────────────
-    $nom              = post_param('nom', '');
-    $prenom           = post_param('prenom', '');
-    $email            = post_param('email', '');
-    $telephone        = post_param('telephone', '');
-    $adresse_postale  = post_param('adresse_postale', '');
-    $ville            = post_param('ville', '');
-    $pays             = post_param('pays', '');
-    $password         = post_raw('password', '');
+    $nom = post_param('nom', '');
+    $prenom = post_param('prenom', '');
+    $email = post_param('email', '');
+    $telephone = post_param('telephone', '');
+    $adresse_postale = post_param('adresse_postale', '');
+    $ville = post_param('ville', '');
+    $pays = post_param('pays', '');
+    $password = post_raw('password', '');
     $password_confirm = post_raw('password_confirm', '');
-    $rgpd             = post_param('rgpd', '');
+    $rgpd = post_param('rgpd', '');
 
     // ── 3. Revalidation serveur (ne jamais faire confiance au client) ─
     $erreurs = [];
@@ -80,7 +80,7 @@ function auth_inscription_traiter(): void
     // ── 6. Retour au formulaire si erreurs ───────────────────────────
     if (!empty($erreurs)) {
         $_SESSION['flash'] = [
-            'type'    => 'danger',
+            'type' => 'danger',
             'message' => implode('<br>', $erreurs),
         ];
         redirect('/inscription');
@@ -92,14 +92,14 @@ function auth_inscription_traiter(): void
 
     // ── 8. Insertion en base ─────────────────────────────────────────
     $utilisateur_id = utilisateur_creer([
-        'nom'             => $nom,
-        'prenom'          => $prenom,
-        'email'           => $email,
-        'password'        => $hash,
-        'telephone'       => $telephone,
+        'nom' => $nom,
+        'prenom' => $prenom,
+        'email' => $email,
+        'password' => $hash,
+        'telephone' => $telephone,
         'adresse_postale' => $adresse_postale,
-        'ville'           => $ville,
-        'pays'            => $pays,
+        'ville' => $ville,
+        'pays' => $pays,
     ]);
 
     // ── 9. Envoi du mail de bienvenue ────────────────────────────────
@@ -107,7 +107,7 @@ function auth_inscription_traiter(): void
 
     // ── 10. Flash de succès et redirection ───────────────────────────
     $_SESSION['flash'] = [
-        'type'    => 'success',
+        'type' => 'success',
         'message' => "Bienvenue {$prenom} ! Votre compte a été créé. "
             . "Un email de confirmation vous a été envoyé.",
     ];
@@ -164,36 +164,48 @@ function auth_connexion_traiter(): void
     csrf_verifier();
 
     // ── 2. Récupération des champs ───────────────────────────────────
-    $email    = post_param('email', '');
+    $email = post_param('email', '');
     $password = post_raw('password', '');
     $redirect = post_param('redirect', '');
 
     // ── 3. Validation minimale ───────────────────────────────────────
     if (empty($email) || empty($password)) {
         $_SESSION['flash'] = [
-            'type'    => 'danger',
+            'type' => 'danger',
             'message' => 'Veuillez remplir tous les champs.',
         ];
         redirect('/connexion');
     }
 
     // ── 4. Recherche de l'utilisateur ────────────────────────────────
-    $utilisateur = utilisateur_par_email($email);
+    // Tous les comptes, désactivés compris : la connexion décide du message à afficher
+    $utilisateur = utilisateur_par_email($email, false);
 
     // ── 5. Vérification du mot de passe ─────────────────────────────
     // On vérifie TOUJOURS le hash, même si l'email est introuvable.
     // Sans ça, un attaquant mesure le temps de réponse pour savoir
     // si l'email existe (timing attack).
     $hash_factice = '$2y$12$fakehashpourprevenirtimingattackXXXXXXXXXXXXXXXXXXXXXX';
-    $hash_reel    = $utilisateur['password'] ?? $hash_factice;
+    $hash_reel = $utilisateur['password'] ?? $hash_factice;
 
     $mdp_valide = password_verify($password, $hash_reel);
 
     if (!$utilisateur || !$mdp_valide) {
         // Message IDENTIQUE que ce soit l'email ou le mdp qui soit faux
         $_SESSION['flash'] = [
-            'type'    => 'danger',
+            'type' => 'danger',
             'message' => 'Identifiants incorrects.',
+        ];
+        redirect('/connexion');
+    }
+
+    // Mot de passe correct mais compte désactivé : message explicite.
+    // Il n'est montré qu'à quelqu'un qui connaît le mot de passe, pour ne pas
+    // révéler quelles adresses correspondent à des comptes désactivés.
+    if ((int) $utilisateur['actif'] !== 1) {
+        $_SESSION['flash'] = [
+            'type' => 'danger',
+            'message' => 'Votre compte a été désactivé. Contactez l\'administrateur.',
         ];
         redirect('/connexion');
     }
@@ -204,10 +216,10 @@ function auth_connexion_traiter(): void
 
     // ── 7. Stockage des données en session ───────────────────────────
     $_SESSION['utilisateur_id'] = $utilisateur['utilisateur_id'];
-    $_SESSION['nom']            = $utilisateur['nom'];
-    $_SESSION['prenom']         = $utilisateur['prenom'];
-    $_SESSION['email']          = $utilisateur['email'];
-    $_SESSION['role_id']        = (int) $utilisateur['role_id'];
+    $_SESSION['nom'] = $utilisateur['nom'];
+    $_SESSION['prenom'] = $utilisateur['prenom'];
+    $_SESSION['email'] = $utilisateur['email'];
+    $_SESSION['role_id'] = (int) $utilisateur['role_id'];
 
     // ── 8. Redirection selon le contexte ─────────────────────────────
     // Si l'utilisateur venait d'une page protégée, on l'y renvoie
@@ -256,9 +268,9 @@ function auth_rediriger_selon_role(): never
     $role = role_actuel();
 
     $destinations = [
-        ROLE_ADMIN   => '/admin/statistiques',
+        ROLE_ADMIN => '/admin/statistiques',
         ROLE_EMPLOYE => '/employe/commandes',
-        ROLE_CLIENT  => '/compte/commandes',
+        ROLE_CLIENT => '/compte/commandes',
     ];
 
     redirect($destinations[$role] ?? '/');
@@ -282,9 +294,9 @@ function auth_oublie_traiter(): void
     // ⚠️ Réponse IDENTIQUE que l'email existe ou non (sécurité)
     // On ne révèle jamais si un email est enregistré
     $message_generique = [
-        'type'    => 'success',
+        'type' => 'success',
         'message' => 'Si cette adresse est associée à un compte, '
-                   . 'vous recevrez un email dans quelques instants.',
+            . 'vous recevrez un email dans quelques instants.',
     ];
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -299,7 +311,7 @@ function auth_oublie_traiter(): void
         $token = token_creer((int) $utilisateur['utilisateur_id']);
 
         // Construire le lien de réinitialisation
-        $base_url   = getenv('APP_URL') ?: 'http://localhost:8080';
+        $base_url = getenv('APP_URL') ?: 'http://localhost:8080';
         $lien_reset = $base_url . '/reinitialisation?token=' . $token;
 
         // Envoyer le mail
@@ -322,9 +334,9 @@ function auth_reset_form(): void
     // Vérifier que le token est valide AVANT d'afficher le formulaire
     if (empty($token) || !token_trouver_valide($token)) {
         $_SESSION['flash'] = [
-            'type'    => 'danger',
+            'type' => 'danger',
             'message' => 'Ce lien de réinitialisation est invalide ou a expiré. '
-                       . 'Veuillez faire une nouvelle demande.',
+                . 'Veuillez faire une nouvelle demande.',
         ];
         redirect('/mot-de-passe-oublie');
     }
@@ -336,8 +348,8 @@ function auth_reset_traiter(): void
 {
     csrf_verifier();
 
-    $token            = post_param('token', '');
-    $password         = post_raw('password', '');
+    $token = post_param('token', '');
+    $password = post_raw('password', '');
     $password_confirm = post_raw('password_confirm', '');
 
     // ── 1. Vérifier le token ─────────────────────────────────────────
@@ -345,9 +357,9 @@ function auth_reset_traiter(): void
 
     if (!$token_data) {
         $_SESSION['flash'] = [
-            'type'    => 'danger',
+            'type' => 'danger',
             'message' => 'Ce lien a expiré ou a déjà été utilisé. '
-                       . 'Veuillez faire une nouvelle demande.',
+                . 'Veuillez faire une nouvelle demande.',
         ];
         redirect('/mot-de-passe-oublie');
     }
@@ -357,7 +369,7 @@ function auth_reset_traiter(): void
 
     if (!preg_match($regex_mdp, $password)) {
         $_SESSION['flash'] = [
-            'type'    => 'danger',
+            'type' => 'danger',
             'message' => 'Le mot de passe ne respecte pas les critères de sécurité.',
         ];
         redirect('/reinitialisation?token=' . urlencode($token));
@@ -365,7 +377,7 @@ function auth_reset_traiter(): void
 
     if ($password !== $password_confirm) {
         $_SESSION['flash'] = [
-            'type'    => 'danger',
+            'type' => 'danger',
             'message' => 'Les deux mots de passe ne correspondent pas.',
         ];
         redirect('/reinitialisation?token=' . urlencode($token));
@@ -380,9 +392,9 @@ function auth_reset_traiter(): void
 
     // ── 5. Flash et redirection ──────────────────────────────────────
     $_SESSION['flash'] = [
-        'type'    => 'success',
+        'type' => 'success',
         'message' => 'Votre mot de passe a été réinitialisé. '
-                   . 'Vous pouvez maintenant vous connecter.',
+            . 'Vous pouvez maintenant vous connecter.',
     ];
     redirect('/connexion');
 }
@@ -406,8 +418,8 @@ function auth_envoyer_mail_reset(
         $mail->Body = ob_get_clean();
 
         $mail->AltBody = "Bonjour {$prenom},\n\n"
-                       . "Lien de réinitialisation (valable 1h) :\n{$lien_reset}\n\n"
-                       . "Si vous n'avez pas fait cette demande, ignorez ce mail.";
+            . "Lien de réinitialisation (valable 1h) :\n{$lien_reset}\n\n"
+            . "Si vous n'avez pas fait cette demande, ignorez ce mail.";
 
         $mail->send();
 

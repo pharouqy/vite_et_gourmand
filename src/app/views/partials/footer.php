@@ -18,8 +18,7 @@ $horaires = horaires_tous();
                            font-family: var(--font-heading);">
                     🍽 Vite & Gourmand
                 </h5>
-                <p class="mt-2"
-                    style="opacity:.8; font-size: var(--font-size-sm);">
+                <p class="mt-2" style="opacity:.8; font-size: var(--font-size-sm);">
                     Traiteur événementiel haut de gamme.<br>
                     Anniversaires, mariages, événements d'entreprise.
                 </p>
@@ -28,8 +27,7 @@ $horaires = horaires_tous();
             <!-- Colonne 2 : horaires dynamiques -->
             <div class="col-md-4 mb-4">
                 <h6 style="color: var(--color-accent);">Nos horaires</h6>
-                <ul class="list-unstyled mt-2"
-                    style="font-size: var(--font-size-sm); opacity:.8;">
+                <ul class="list-unstyled mt-2" style="font-size: var(--font-size-sm); opacity:.8;">
                     <?php foreach ($horaires as $h): ?>
                         <li>
                             <strong><?= e($h['jour']) ?></strong> :
@@ -47,8 +45,7 @@ $horaires = horaires_tous();
             <!-- Colonne 3 : liens légaux -->
             <div class="col-md-4 mb-4">
                 <h6 style="color: var(--color-accent);">Informations</h6>
-                <ul class="list-unstyled mt-2"
-                    style="font-size: var(--font-size-sm);">
+                <ul class="list-unstyled mt-2" style="font-size: var(--font-size-sm);">
                     <li><a href="/mentions-legales">Mentions légales</a></li>
                     <li><a href="/cgv">Conditions générales de vente</a></li>
                     <li><a href="/contact">Nous contacter</a></li>
@@ -59,8 +56,7 @@ $horaires = horaires_tous();
 
         <hr style="border-color:rgba(255,255,255,0.15);
                    margin: var(--space-md) 0;">
-        <p class="text-center"
-            style="font-size: var(--font-size-xs); opacity:.6;">
+        <p class="text-center" style="font-size: var(--font-size-xs); opacity:.6;">
             © <?= date('Y') ?> Vite & Gourmand — Tous droits réservés
         </p>
     </div>
@@ -68,6 +64,9 @@ $horaires = horaires_tous();
 
 <!-- Bootstrap JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+<!-- Confirmations (data-confirm) : chargé sur toutes les pages -->
+<script src="/assets/js/confirm.js"></script>
 
 <?php if (isset($scripts)): ?>
     <?php foreach ($scripts as $script): ?>
