@@ -57,7 +57,7 @@ INSERT INTO `utilisateur`
    `telephone`, `ville`, `pays`, `adresse_postale`, `role_id`, `actif`)
 VALUES
   (1, 'Martin',  'Claire', 'admin@vitegourmand.fr',
-   '$2y$12$abcdefghijklmnopqrstuuVb1z2Y3X4W5V6U7T8S9R0Q1P2O3N4M5',
+   '$2a$12$YRMo4hlmwsFpcuJUoQfys.E8OpiLgZ8A1NMAXgnLYUOrjjJj84dMy',
    '0612345678', 'Bordeaux', 'France', '12 Cours de l''Intendance',    1, 1),
 
   (2, 'Bernard', 'Thomas', 'employe@vitegourmand.fr',
