@@ -234,16 +234,16 @@ vite_et_gourmand/
 
 ```mermaid
 erDiagram
-    UTILISATEUR ||--o{ COMMANDE : passe
-    UTILISATEUR }|--|| ROLE : a
-    MENU ||--o{ COMMANDE : concerne
-    MENU }|--o{ PLAT : compose
-    PLAT }|--o{ ALLERGENE : contient
-    COMMANDE ||--o{ AVIS : génère
-    COMMANDE ||--o{ HISTORIQUE_STATUT : trace
-    MENU ||--|| REGIME : a
-    MENU ||--|| THEME : a
-    UTILISATEUR ||--o{ HORAIRE : gère (employé)
+    UTILISATEUR ||--o{ COMMANDE : "passe"
+    UTILISATEUR }|--|| ROLE : "a"
+    MENU ||--o{ COMMANDE : "concerne"
+    MENU }|--o{ PLAT : "compose"
+    PLAT }|--o{ ALLERGENE : "contient"
+    COMMANDE ||--o{ AVIS : "genere"
+    COMMANDE ||--o{ HISTORIQUE_STATUT : "trace"
+    MENU ||--|| REGIME : "a"
+    MENU ||--|| THEME : "a"
+    UTILISATEUR ||--o{ HORAIRE : "gere (employe)"
 ```
 
 | Table / Collection | Clé primaire | Points clés |
