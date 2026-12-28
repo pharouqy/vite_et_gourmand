@@ -8,7 +8,7 @@ src/.env
 *.env
 
 # ── Uploads utilisateurs ────────────────────────
-src/public/uploads/menus/*
+# src/public/uploads/menus/*
 !src/public/uploads/menus/.gitkeep
 
 # ── Fichiers systèmes ───────────────────────────

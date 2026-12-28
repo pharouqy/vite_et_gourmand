@@ -66,4 +66,3 @@ volumes:
 networks:
   default:
     name: vite_et_gourmand_network
-    external: true
