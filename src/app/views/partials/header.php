@@ -11,6 +11,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Vite & Gourmand — Traiteur événementiel. Découvrez nos menus personnalisés pour vos événements : mariages, séminaires, fêtes. Commandez en ligne.">
     <title><?= e($titre_page ?? 'Vite & Gourmand') ?> — Vite & Gourmand</title>
 
     <!-- Google Fonts -->

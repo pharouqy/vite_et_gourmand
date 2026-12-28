@@ -31,50 +31,50 @@ require dirname(__DIR__) . '/partials/header.php';
     </div>
 </section>
 
-<!-- ── Points forts ──────────────────────────────────────────────────── -->
+<!-- ── Notre équipe ──────────────────────────────────────────────────── -->
 <section class="py-xl" style="background: var(--color-surface);">
     <div class="container">
+        <h2 class="text-center mb-2" style="color: var(--color-primary);">
+            Notre équipe
+        </h2>
+        <p class="text-center text-muted mb-4"
+            style="font-size: var(--font-size-sm);">
+            Des professionnels passionnés à votre service
+        </p>
         <div class="row text-center g-4">
-
             <div class="col-md-4">
-                <div style="font-size: 2.5rem; margin-bottom: var(--space-sm);">
-                    🍽
+                <div class="card p-4">
+                    <img src="./assets/img/Gerante.jpeg" alt="La Gérante"
+                         class="rounded-circle mx-auto mb-3"
+                         style="width: 120px; height: 120px; object-fit: cover;">
+                    <h3 class="h5" style="color: var(--color-primary);">La Gérante</h3>
+                    <p class="text-muted" style="font-size: var(--font-size-sm);">
+                        Pilote l'entreprise et garantit la qualité de nos prestations.
+                    </p>
                 </div>
-                <h3 class="h5" style="color: var(--color-primary);">
-                    Cuisine raffinée
-                </h3>
-                <p class="text-muted" style="font-size: var(--font-size-sm);">
-                    Des menus élaborés par nos chefs pour chaque occasion,
-                    avec des produits frais et de saison.
-                </p>
             </div>
-
             <div class="col-md-4">
-                <div style="font-size: 2.5rem; margin-bottom: var(--space-sm);">
-                    🚚
+                <div class="card p-4">
+                    <img src="./assets/img/Cuisinier.jpeg" alt="Le Cuisinier"
+                         class="rounded-circle mx-auto mb-3"
+                         style="width: 120px; height: 120px; object-fit: cover;">
+                    <h3 class="h5" style="color: var(--color-primary);">Le Cuisinier</h3>
+                    <p class="text-muted" style="font-size: var(--font-size-sm);">
+                        Élabore des menus raffinés à partir de produits frais et de saison.
+                    </p>
                 </div>
-                <h3 class="h5" style="color: var(--color-primary);">
-                    Livraison à domicile
-                </h3>
-                <p class="text-muted" style="font-size: var(--font-size-sm);">
-                    Livraison incluse dans Bordeaux,
-                    et disponible dans toute la région.
-                </p>
             </div>
-
             <div class="col-md-4">
-                <div style="font-size: 2.5rem; margin-bottom: var(--space-sm);">
-                    ✅
+                <div class="card p-4">
+                    <img src="./assets/img/Commercial.jpeg" alt="Le Commercial"
+                         class="rounded-circle mx-auto mb-3"
+                         style="width: 120px; height: 120px; object-fit: cover;">
+                    <h3 class="h5" style="color: var(--color-primary);">Le Commercial</h3>
+                    <p class="text-muted" style="font-size: var(--font-size-sm);">
+                        Accompagne vos projets et personnalise votre commande.
+                    </p>
                 </div>
-                <h3 class="h5" style="color: var(--color-primary);">
-                    Commande en ligne
-                </h3>
-                <p class="text-muted" style="font-size: var(--font-size-sm);">
-                    Réservez votre prestation en quelques clics,
-                    24h/24 et 7j/7.
-                </p>
             </div>
-
         </div>
     </div>
 </section>
@@ -179,6 +179,54 @@ require dirname(__DIR__) . '/partials/header.php';
         </div>
     </section>
 <?php endif; ?>
+
+<!-- ── Points forts ──────────────────────────────────────────────────── -->
+<section class="py-xl" style="background: var(--color-surface);">
+    <div class="container">
+        <div class="row text-center g-4">
+
+            <div class="col-md-4">
+                <div style="font-size: 2.5rem; margin-bottom: var(--space-sm);">
+                    🍽
+                </div>
+                <h3 class="h5" style="color: var(--color-primary);">
+                    Cuisine raffinée
+                </h3>
+                <p class="text-muted" style="font-size: var(--font-size-sm);">
+                    Des menus élaborés par nos chefs pour chaque occasion,
+                    avec des produits frais et de saison.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <div style="font-size: 2.5rem; margin-bottom: var(--space-sm);">
+                    🚚
+                </div>
+                <h3 class="h5" style="color: var(--color-primary);">
+                    Livraison à domicile
+                </h3>
+                <p class="text-muted" style="font-size: var(--font-size-sm);">
+                    Livraison incluse dans Bordeaux,
+                    et disponible dans toute la région.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <div style="font-size: 2.5rem; margin-bottom: var(--space-sm);">
+                    ✅
+                </div>
+                <h3 class="h5" style="color: var(--color-primary);">
+                    Commande en ligne
+                </h3>
+                <p class="text-muted" style="font-size: var(--font-size-sm);">
+                    Réservez votre prestation en quelques clics,
+                    24h/24 et 7j/7.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
 
 <!-- ── CTA final ─────────────────────────────────────────────────────── -->
 <section style="background: var(--color-primary); padding: var(--space-2xl) 0;">

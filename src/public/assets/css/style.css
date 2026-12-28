@@ -184,6 +184,42 @@ a:hover { color: var(--color-primary-light); }
   color:       var(--color-primary);
 }
 
+/* Liens du menu desktop : centrés dans leur case, charte graphique */
+@media (min-width: 992px) {
+  .navbar .navbar-nav {
+    gap: var(--space-sm);
+  }
+
+  .navbar .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbar .nav-link {
+    color:           var(--color-primary);
+    font-family:     var(--font-heading);
+    font-weight:     600;
+    font-size:       var(--font-size-sm);
+    text-align:      center;
+    padding:         var(--space-sm) var(--space-md);
+    border-radius:   var(--radius-md);
+    transition:      background-color var(--transition), color var(--transition);
+    white-space:     nowrap;
+  }
+
+  .navbar .nav-link:hover,
+  .navbar .nav-link:focus-visible {
+    color:            var(--color-primary-dark);
+    background-color: rgba(79, 52, 90, 0.08);
+  }
+
+  .navbar .nav-link.active {
+    color:            #fff;
+    background-color: var(--color-primary);
+  }
+}
+
 /* ── Cartes menus ────────────────────────────────────────────────────── */
 .card {
   background:    var(--color-surface);
