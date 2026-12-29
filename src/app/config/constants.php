@@ -58,3 +58,19 @@ const STATUTS_ANNULABLES = [
 
 // Modes de contact acceptés pour justifier une annulation.
 const MODES_CONTACT = ['téléphone', 'email'];
+
+// ── Informations légales (mentions légales, CGV, mails) — US-5.1 ─────────
+// Données FICTIVES de projet : à adapter. Source unique pour tout le site.
+const ENTREPRISE_NOM = 'Vite & Gourmand';
+const ENTREPRISE_FORME = 'SARL';
+const ENTREPRISE_CAPITAL = '10 000 €';
+const ENTREPRISE_ADRESSE = '12 rue des Gourmets, 33000 Bordeaux';
+const ENTREPRISE_SIRET = '123 456 789 00012';
+const ENTREPRISE_EMAIL = 'contact@viteetgourmand.fr';
+const ENTREPRISE_TELEPHONE = '05 56 00 00 00';
+const ENTREPRISE_DIRECTEUR = 'Julie, gérante';
+
+// Hébergeur : à mettre à jour une fois le déploiement choisi (US-5.4)
+const HEBERGEUR_NOM = 'Railway Corporation';
+const HEBERGEUR_LOCALISATION = 'San Francisco (Californie, États-Unis)';
+const HEBERGEUR_SITE = 'https://railway.app';
