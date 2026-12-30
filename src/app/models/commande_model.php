@@ -111,10 +111,10 @@ function calculer_frais_livraison(string $ville): float
         return 0.0;
     }
 
-    // Distance approximative fixe hors Bordeaux
+    // Distance approximative et aléatoire fixe hors Bordeaux
     // En production : appel API de géocodage
-    // Pour l'ECF : forfait fixe hors ville
-    return FRAIS_LIVRAISON_BASE + (50 * FRAIS_LIVRAISON_KM);
+    // Pour l'ECF : forfait random hors ville
+    return FRAIS_LIVRAISON_BASE + (random_int(1, 100) * FRAIS_LIVRAISON_KM);
 }
 
 /**
